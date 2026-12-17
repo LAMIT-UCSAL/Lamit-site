@@ -4,6 +4,7 @@ import { useTheme } from './utils/theme'
 import Home from './pages/Home'
 import Diretoria from './pages/Diretoria'
 import Projetos from './pages/Projetos'
+import Projeto from './pages/Projeto'
 import Contato from './pages/Contato'
 import Shop from './pages/Shop'
 import Lamitrack from './pages/Lamitrack'
@@ -31,6 +32,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/diretoria" element={<Diretoria />} />
         <Route path="/projetos" element={<Projetos />} />
+        <Route path="/projetos/:slug" element={<Projeto />} />
         <Route path="/contato" element={<Contato />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/lamitrack" element={<Lamitrack />} />
