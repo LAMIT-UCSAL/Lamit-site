@@ -5,6 +5,7 @@ import GrainientBackground from '../components/GrainientBackground'
 import NotFound from './NotFound'
 import AwardBadge from '../components/projects/AwardBadge'
 import { ProjectTeam } from '../components/projects/MemberCard'
+import ProjectGallery from '../components/projects/ProjectGallery'
 import { usePageMeta } from '../utils/usePageMeta'
 import { getProjectBySlug } from '../utils/projects'
 
@@ -84,7 +85,7 @@ function ProjetoDetalhe({ project }) {
           </section>
         </div>
 
-        {/* Galeria de telas: #10 (project.gallery) */}
+        <ProjectGallery gallery={project.gallery} projectName={name} />
 
         <ProjectTeam members={project.members} externalMembers={project.externalMembers} />
 
