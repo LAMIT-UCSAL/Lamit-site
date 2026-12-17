@@ -3,10 +3,9 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import GrainientBackground from '../components/GrainientBackground'
 import NotFound from './NotFound'
+import AwardBadge from '../components/projects/AwardBadge'
 import { usePageMeta } from '../utils/usePageMeta'
 import { getProjectBySlug } from '../utils/projects'
-
-const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
 
 // /projetos/:slug. Slug desconhecido cai na 404 do site. A página do projeto fica num componente
 // à parte (com key) para que trocar de projeto monte tudo de novo, inclusive título e descrição.
@@ -37,12 +36,7 @@ function ProjetoDetalhe({ project }) {
             {hackathon} · {year}
           </p>
           <h1>{name}</h1>
-          {award && (
-            <p className="projeto-award">
-              <span className="projeto-award__label">Premiado</span> {award.placement}
-              {award.amount ? ` · ${BRL.format(award.amount)}` : ''}
-            </p>
-          )}
+          <AwardBadge award={award} />
           {tags?.length > 0 && (
             <ul className="projeto-tags" aria-label="Temas e tecnologias">
               {tags.map((tag) => (

@@ -1,7 +1,8 @@
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import GrainientBackground from '../components/GrainientBackground'
+import ProjectCard from '../components/projects/ProjectCard'
 import ProjectFilters from '../components/projects/ProjectFilters'
 import { usePageMeta } from '../utils/usePageMeta'
 import { filterProjects, getFilterOptions } from '../utils/projects'
@@ -71,14 +72,8 @@ function Projetos() {
           {results.length > 0 ? (
             <ul className="projetos-grid">
               {results.map((project) => (
-                // Provisório: o ProjectCard (#7) substitui este item quando entrar
-                <li key={project.id} className="projetos-grid__item">
-                  <Link to={`/projetos/${project.slug}`} className="projetos-grid__link">
-                    <span className="projetos-grid__meta">
-                      {project.hackathon} · {project.year}
-                    </span>
-                    <span className="projetos-grid__name">{project.name}</span>
-                  </Link>
+                <li key={project.id}>
+                  <ProjectCard project={project} />
                 </li>
               ))}
             </ul>
