@@ -1038,3 +1038,77 @@ h3.home-partners__cta-title {
     gap: 16px;
   }
 }
+
+/* ---- Projetos premiados (destaque da vitrine) ----------------------------- */
+
+.home-projects {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(72px, 9vw, 120px) clamp(24px, 6vw, 96px) clamp(48px, 6vw, 80px);
+}
+
+.home-projects__header {
+  max-width: 760px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.home-projects__kicker {
+  margin: 0 0 10px;
+  color: var(--color-kicker);
+  font-size: 0.9rem;
+  letter-spacing: 0.28rem;
+}
+
+h2.home-projects__title {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.05;
+}
+
+/* Com 1 ou 2 premiados a grade encolhe e fica centralizada, sem colunas vazias */
+.home-projects__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-projects__grid > li {
+  flex: 0 1 calc((100% - 48px) / 3);
+  min-width: 0;
+}
+
+.home-projects__all {
+  margin-top: 40px;
+}
+
+@media (max-width: 920px) {
+  .home-projects__grid > li {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}
+
+@media (max-width: 760px) {
+  .home-projects__grid {
+    gap: 16px;
+  }
+
+  .home-projects__grid > li {
+    flex-basis: 100%;
+  }
+
+  .home-projects__all {
+    width: 100%;
+  }
+}

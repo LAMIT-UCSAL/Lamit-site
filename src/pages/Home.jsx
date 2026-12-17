@@ -3,6 +3,7 @@ import Footer from '../components/Footer'
 import AboutSection from '../components/home/AboutSection'
 import HackathonCarousel from '../components/home/HackathonCarousel'
 import EventsSection from '../components/home/EventsSection'
+import FeaturedProjects from '../components/home/FeaturedProjects'
 import CommunityCTA from '../components/home/CommunityCTA'
 import HeroVideos from '../components/home/HeroVideos'
 import PartnersSection from '../components/home/PartnersSection'
@@ -35,6 +36,7 @@ function Home() {
         <PitchSection />
         <ImpactSection />
         <HackathonCarousel />
+        <FeaturedProjects />
         <EventsSection />
         <PartnersSection />
         <CommunityCTA />
