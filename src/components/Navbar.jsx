@@ -13,6 +13,7 @@ function Navbar({ currentPage }) {
   const links = [
     { to: '/', label: 'HOME' },
     { to: '/diretoria', label: 'DIRETORIA' },
+    { to: '/projetos', label: 'PROJETOS' },
     { href: STORE_URL, label: 'SHOP' },
     { to: '/lamitrack', label: 'LAMITRACK' },
     { to: '/contato', label: 'CONTATO' },

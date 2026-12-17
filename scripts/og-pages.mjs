@@ -17,6 +17,12 @@ const PAGES = {
     description: 'Conheça quem lidera as frentes da LAMIT, a Liga Acadêmica de Maratonas, Inovação e Tecnologia da UCSal.',
     image: '/og/diretoria.jpg',
   },
+  projetos: {
+    title: 'Projetos | LAMIT',
+    description: 'Conheça os projetos que ligantes da LAMIT criaram em hackathons: o problema, a solução, a equipe e as premiações.',
+    // Capa própria da página ainda não existe: reaproveita a da Home
+    image: '/og/home.jpg',
+  },
   contato: {
     title: 'Contato | LAMIT',
     description: 'Fale com a LAMIT: envie uma mensagem pelo formulário ou escreva para contato.lamit@gmail.com.',
