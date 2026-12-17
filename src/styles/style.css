@@ -1946,3 +1946,152 @@ h1.contact-page__title {
   border-radius: var(--radius-pill);
   opacity: 1;
 }
+
+/* ===== Seções da página do projeto: equipe (#11), galeria (#10), apoio (#12) ===== */
+/* Cada seção é um painel (vidro no escuro, branco no claro), legível sobre o Grainient */
+.project-team {
+  margin-top: 20px;
+  padding: clamp(24px, 3vw, 32px);
+  text-align: left;
+  background: rgba(var(--color-bg-rgb), 0.45);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(var(--color-fg-rgb), 0.18);
+  border-radius: var(--radius-lg);
+}
+
+[data-theme="light"] .project-team {
+  background: var(--color-white);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.project-section-title {
+  margin: 0 0 18px;
+  color: var(--color-kicker);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18rem;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.project-team__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid rgba(var(--color-fg-rgb), 0.15);
+  border-radius: var(--radius-md);
+}
+
+.member-card__photo {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--color-gold);
+}
+
+.member-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.member-card__badge {
+  margin: 0 0 2px;
+  padding: 2px 8px;
+  color: var(--color-ink);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1rem;
+  background: var(--color-gold);
+  border-radius: var(--radius-pill);
+}
+
+.member-card__name {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.member-card__course,
+.member-card__roles {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.member-card__course {
+  opacity: 0.8;
+}
+
+.member-card__roles {
+  font-weight: 600;
+}
+
+.member-card__socials {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.member-card__social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--color-fg);
+  border: 1px solid rgba(var(--color-fg-rgb), 0.3);
+  border-radius: var(--radius-md);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* laranja com ícone escuro: branco sobre o laranja não passa no contraste AA */
+.member-card__social:hover,
+.member-card__social:focus-visible {
+  color: var(--color-ink);
+  background: var(--color-signal-orange);
+  border-color: var(--color-signal-orange);
+}
+
+.member-card__social:focus-visible {
+  outline: 2px solid var(--color-signal-orange);
+  outline-offset: 2px;
+}
+
+.project-team__external {
+  margin: 18px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.project-team__external-label {
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .project-team {
+    margin-top: 14px;
+  }
+
+  .project-team__grid {
+    grid-template-columns: 1fr;
+  }
+}

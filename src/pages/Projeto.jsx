@@ -4,6 +4,7 @@ import Footer from '../components/Footer'
 import GrainientBackground from '../components/GrainientBackground'
 import NotFound from './NotFound'
 import AwardBadge from '../components/projects/AwardBadge'
+import { ProjectTeam } from '../components/projects/MemberCard'
 import { usePageMeta } from '../utils/usePageMeta'
 import { getProjectBySlug } from '../utils/projects'
 
@@ -85,7 +86,7 @@ function ProjetoDetalhe({ project }) {
 
         {/* Galeria de telas: #10 (project.gallery) */}
 
-        {/* Equipe, com MemberCard dos ligantes e nomes de quem é de fora: #11 (project.members, project.externalMembers) */}
+        <ProjectTeam members={project.members} externalMembers={project.externalMembers} />
 
         {/* "Quero apoiar este projeto", só com project.acceptsSupport: #12 */}
       </main>
