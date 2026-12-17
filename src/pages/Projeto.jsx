@@ -6,6 +6,7 @@ import NotFound from './NotFound'
 import AwardBadge from '../components/projects/AwardBadge'
 import { ProjectTeam } from '../components/projects/MemberCard'
 import ProjectGallery from '../components/projects/ProjectGallery'
+import SupportBlock from '../components/projects/SupportBlock'
 import { usePageMeta } from '../utils/usePageMeta'
 import { getProjectBySlug } from '../utils/projects'
 
@@ -89,7 +90,7 @@ function ProjetoDetalhe({ project }) {
 
         <ProjectTeam members={project.members} externalMembers={project.externalMembers} />
 
-        {/* "Quero apoiar este projeto", só com project.acceptsSupport: #12 */}
+        <SupportBlock project={project} />
       </main>
       <Footer />
     </div>
