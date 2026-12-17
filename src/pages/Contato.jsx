@@ -1,4 +1,5 @@
 import { useState, useRef, useLayoutEffect } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import GrainientBackground from '../components/GrainientBackground'
@@ -6,15 +7,24 @@ import { copiarTexto } from '../utils/swal'
 import { showError, showSuccess } from '../utils/swal'
 import { isEmailValid, isNameValid, isPhoneValid } from '../utils/validation'
 import { usePageMeta } from '../utils/usePageMeta'
+import { getProjectBySlug } from '../utils/projects'
 
 function Contato() {
   usePageMeta('Contato', 'Fale com a LAMIT: envie uma mensagem pelo formulário ou escreva para contato.lamit@gmail.com.')
+
+  // Vindo do "Quero apoiar" de um projeto (/contato?projeto=<slug>): mensagem já preenchida
+  // citando o projeto (a pessoa pode editar) e assunto do e-mail da liga identificando o apoio
+  const [searchParams] = useSearchParams()
+  const supportedProject = getProjectBySlug(searchParams.get('projeto'))
+  const initialMessage = supportedProject
+    ? `Olá, LAMIT! Tenho interesse em apoiar o projeto ${supportedProject.name} (${supportedProject.hackathon} ${supportedProject.year}). `
+    : ''
 
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    message: '',
+    message: initialMessage,
   })
   const [errors, setErrors] = useState({})
   const [isSending, setIsSending] = useState(false)
@@ -146,7 +156,7 @@ function Contato() {
           <button type="submit" id="sendBtn" disabled={isSending} aria-busy={isSending}>
             {isSending ? 'Enviando…' : 'Enviar mensagem'}
           </button>
-          <input type="hidden" name="_subject" value="Nova Mensagem!" />
+          <input type="hidden" name="_subject" value={supportedProject ? `Apoio ao projeto ${supportedProject.name}` : 'Nova Mensagem!'} />
           <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <input type="hidden" name="_captcha" value="false" />
         </form>
