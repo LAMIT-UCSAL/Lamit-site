@@ -133,6 +133,7 @@ h3 {
 .contact-page__kicker,
 .contact-page__email-label,
 .diretoria-kicker,
+.projetos-kicker,
 .director-banner__index,
 .director-banner__label,
 #downElements div {
@@ -210,6 +211,7 @@ a {
 /* Faixa de gradiente da marca (cobalto/âmbar), usada no tema claro como na Lamit Store.
    Texto sempre claro sobre ela: os papéis são redefinidos localmente. */
 [data-theme="light"] .diretoria-hero,
+[data-theme="light"] .projetos-hero,
 [data-theme="light"] .not-found__panel {
   --color-fg: var(--color-white);
   --color-fg-rgb: var(--color-white-rgb);
@@ -223,12 +225,14 @@ a {
   border-radius: var(--radius-lg);
 }
 
-[data-theme="light"] .diretoria-hero {
+[data-theme="light"] .diretoria-hero,
+[data-theme="light"] .projetos-hero {
   width: min(960px, calc(100% - 32px));
   padding: 40px 24px;
 }
 
-[data-theme="light"] .diretoria-intro {
+[data-theme="light"] .diretoria-intro,
+[data-theme="light"] .projetos-intro {
   color: rgba(var(--color-fg-rgb), 0.85);
 }
 
@@ -900,7 +904,9 @@ h1.contact-page__title {
   }
 }
 
-.diretoria-page-content {
+/* Páginas internas com o mesmo cabeçalho (kicker, título e introdução): Diretoria e Projetos */
+.diretoria-page-content,
+.projetos-page-content {
   position: relative;
   width: 100%;
   margin: 0;
@@ -952,14 +958,16 @@ h1.contact-page__title {
   color: rgba(var(--color-fg-rgb), 0.85);
 }
 
-.diretoria-hero {
+.diretoria-hero,
+.projetos-hero {
   width: min(760px, calc(100% - 64px));
   margin: 0 auto 32px;
   padding-bottom: 2rem;
   text-align: center;
 }
 
-.diretoria-kicker {
+.diretoria-kicker,
+.projetos-kicker {
   margin: 0 0 10px;
   color: var(--color-kicker);
   font-size: 2rem;
@@ -967,13 +975,15 @@ h1.contact-page__title {
   font-weight: bold;
 }
 
-.diretoria-hero h1 {
+.diretoria-hero h1,
+.projetos-hero h1 {
   margin: 0;
   font-size: clamp(2.7rem, 6vw, 5rem);
   line-height: 0.95;
 }
 
-.diretoria-intro {
+.diretoria-intro,
+.projetos-intro {
   margin: 18px auto 0;
   max-width: 680px;
   color: rgba(var(--color-fg-rgb), 0.8);
@@ -1253,22 +1263,26 @@ h1.contact-page__title {
 }
 
 @media (max-width: 760px) {
-  .diretoria-page-content {
+  .diretoria-page-content,
+  .projetos-page-content {
     width: 100%;
     padding: 32px 0 110px;
   }
 
-  .diretoria-hero {
+  .diretoria-hero,
+  .projetos-hero {
     width: calc(100% - 28px);
     margin-bottom: 28px;
   }
 
-  .diretoria-kicker {
+  .diretoria-kicker,
+  .projetos-kicker {
     font-size: 0.72rem;
     letter-spacing: 0.2rem;
   }
 
-  .diretoria-intro {
+  .diretoria-intro,
+  .projetos-intro {
     font-size: 0.8rem;
     line-height: 1.6;
   }
