@@ -16,3 +16,26 @@ export function getAwardedProjects(limit, list = projects) {
 export function getProjectBySlug(slug, list = projects) {
   return list.find((project) => project.slug === slug)
 }
+
+const byName = (a, b) => a.localeCompare(b, 'pt-BR')
+
+// Opções dos filtros de /projetos, tiradas dos próprios dados: anos do mais recente para o mais
+// antigo, hackathons e temas em ordem alfabética, sem repetição.
+export function getFilterOptions(list = projects) {
+  return {
+    years: [...new Set(list.map((project) => project.year))].sort((a, b) => b - a),
+    hackathons: [...new Set(list.map((project) => project.hackathon))].sort(byName),
+    tags: [...new Set(list.flatMap((project) => project.tags ?? []))].sort(byName),
+  }
+}
+
+// Aplica os filtros combinados (todos precisam bater). Filtro vazio não restringe nada.
+// year chega como texto (vem da URL), por isso a comparação com String().
+export function filterProjects({ year, hackathon, tag } = {}, list = projects) {
+  return sortByRecent(list).filter(
+    (project) =>
+      (!year || String(project.year) === year) &&
+      (!hackathon || project.hackathon === hackathon) &&
+      (!tag || (project.tags ?? []).includes(tag)),
+  )
+}
