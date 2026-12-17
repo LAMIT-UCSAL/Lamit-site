@@ -1949,7 +1949,8 @@ h1.contact-page__title {
 
 /* ===== Seções da página do projeto: equipe (#11), galeria (#10), apoio (#12) ===== */
 /* Cada seção é um painel (vidro no escuro, branco no claro), legível sobre o Grainient */
-.project-team {
+.project-team,
+.project-gallery {
   margin-top: 20px;
   padding: clamp(24px, 3vw, 32px);
   text-align: left;
@@ -1960,7 +1961,8 @@ h1.contact-page__title {
   border-radius: var(--radius-lg);
 }
 
-[data-theme="light"] .project-team {
+[data-theme="light"] .project-team,
+[data-theme="light"] .project-gallery {
   background: var(--color-white);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -2087,11 +2089,204 @@ h1.contact-page__title {
 }
 
 @media (max-width: 760px) {
-  .project-team {
+  .project-team,
+  .project-gallery {
     margin-top: 14px;
   }
 
   .project-team__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Galeria de telas (#10) ===== */
+.project-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-gallery__thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 1px solid rgba(var(--color-fg-rgb), 0.18);
+  border-radius: var(--radius-md);
+  cursor: zoom-in;
+  transition: border-color 0.3s ease;
+}
+
+.project-gallery__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.project-gallery__thumb:hover,
+.project-gallery__thumb:focus-visible {
+  border-color: var(--color-signal-orange);
+}
+
+.project-gallery__thumb:hover img {
+  transform: scale(1.03);
+}
+
+.project-gallery__thumb:focus-visible {
+  outline: 2px solid var(--color-signal-orange);
+  outline-offset: 2px;
+}
+
+/* Imagem ampliada: o <dialog> ocupa a tela toda; a área fora da figura fecha ao clicar */
+.project-lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 72px clamp(16px, 8vw, 96px);
+  color: var(--color-white);
+  font-family: var(--font-primary);
+  background: rgba(var(--color-black-rgb), 0.92);
+  border: 0;
+}
+
+.project-lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-lightbox::backdrop {
+  background: rgba(var(--color-black-rgb), 0.6);
+}
+
+html:has(.project-lightbox[open]) {
+  overflow: hidden;
+}
+
+.project-lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+
+.project-lightbox__figure img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 200px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
+.project-lightbox__figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.project-lightbox__count {
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+.project-lightbox__btn {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: var(--color-white);
+  font-family: var(--font-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: rgba(var(--color-white-rgb), 0.1);
+  border: 1px solid rgba(var(--color-white-rgb), 0.3);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* laranja com texto escuro: branco sobre o laranja não passa no contraste AA */
+.project-lightbox__btn:hover,
+.project-lightbox__btn:focus-visible {
+  color: var(--color-ink);
+  background: var(--color-signal-orange);
+  border-color: var(--color-signal-orange);
+}
+
+.project-lightbox__btn:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+.project-lightbox__close {
+  top: 16px;
+  right: 16px;
+}
+
+.project-lightbox__prev,
+.project-lightbox__next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.project-lightbox__prev {
+  left: 16px;
+}
+
+.project-lightbox__next {
+  right: 16px;
+}
+
+/* No celular as setas descem para baixo da imagem, para não cobrirem a tela */
+@media (max-width: 760px) {
+  .project-gallery__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .project-lightbox {
+    padding: 72px 12px 88px;
+  }
+
+  .project-lightbox__prev,
+  .project-lightbox__next {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+
+  .project-lightbox__prev {
+    left: calc(50% - 56px);
+  }
+
+  .project-lightbox__next {
+    right: calc(50% - 56px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-gallery__thumb img,
+  .project-gallery__thumb:hover img {
+    transform: none;
+    transition: none;
   }
 }
