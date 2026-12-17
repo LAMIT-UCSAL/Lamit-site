@@ -25,6 +25,9 @@
 //   solution        O que a equipe criou e como resolve o problema (até ~600 caracteres).
 //   cover           Imagem de capa: { src, width, height }. WebP, de preferência 1200×630
 //                   (a mesma proporção da prévia de compartilhamento no WhatsApp e no LinkedIn).
+//                   O build gera a prévia de /projetos/<slug> a partir dela (scripts/og-pages.mjs):
+//                   converte para JPG e recorta pelo centro em 1200×630. Capa em outro formato
+//                   perde as bordas na prévia, então deixe o que importa no meio da imagem.
 //   gallery?        Telas do protótipo: [{ src, width, height, alt }]. WebP, até ~1600px de largura.
 //   prototypeUrl?   Link do protótipo, se ainda estiver no ar.
 //   repoUrl?        Link do repositório, se o código for público e a equipe concordar.
