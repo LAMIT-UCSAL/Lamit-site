@@ -140,19 +140,23 @@
 }
 
 .home-carousel__viewport {
-  margin-top: 48px;
+  /* o respiro vertical deixa espaço para a escala da foto ativa */
+  margin-top: 36px;
   overflow: hidden;
-  padding-left: clamp(24px, 8vw, 120px);
+  padding: 12px 0 12px clamp(24px, 8vw, 120px);
 }
 
 .home-carousel__track {
-  --card-width: clamp(240px, 22vw, 380px);
+  --photo-height: clamp(240px, 22vw, 380px);
+  --frame: 14px;
   --card-gap: 24px;
   display: flex;
   gap: var(--card-gap);
   cursor: grab;
   touch-action: pan-y;
-  transform: translateX(calc(-1 * var(--active-index, 0) * (var(--card-width) + var(--card-gap))));
+  transform: translateX(calc(
+    -1 * (var(--ratio-before, 0) * var(--photo-height) + var(--active-index, 0) * (2 * var(--frame) + var(--card-gap)))
+  ));
   transition: transform 0.5s ease-in-out;
 }
 
@@ -166,17 +170,30 @@
 }
 
 .home-carousel__slide {
-  flex: 0 0 var(--card-width, clamp(240px, 22vw, 380px));
-  aspect-ratio: 1;
+  flex: 0 0 calc(var(--ratio, 1) * var(--photo-height) + 2 * var(--frame));
 }
 
-.home-carousel__slide picture,
-.home-carousel__slide img {
+/* Moldura de foto impressa, feita em CSS em volta da foto original */
+.home-carousel__frame {
+  display: block;
+  padding: var(--frame);
+  background: var(--color-paper);
+  border-radius: var(--radius-md);
+}
+
+.home-carousel__frame img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: var(--radius-lg);
+  height: var(--photo-height);
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+/* No tema claro o papel some no fundo: branco puro com contorno fino destaca a moldura */
+[data-theme="light"] .home-carousel__frame {
+  background: var(--color-white);
+  outline: 1px solid rgba(var(--color-ink-rgb), 0.18);
+  outline-offset: -1px;
 }
 
 .home-carousel__controls {
@@ -996,7 +1013,9 @@ h3.home-partners__cta-title {
   }
 
   .home-carousel__track {
-    --card-width: clamp(200px, 68vw, 320px);
+    --photo-height: clamp(176px, 50vw, 300px);
+    --frame: 10px;
+    --card-gap: 18px;
   }
 }
 
@@ -1026,8 +1045,8 @@ h3.home-partners__cta-title {
   }
 }
 
-@media (max-width: 480px) {
-  /* 11 ticks + 2 arrows + counter add up to ~440px — wider than most phones.
+@media (max-width: 600px) {
+  /* 15 ticks + 2 arrows + counter add up to ~520px — wider than most phones.
      Drop the scrubber and lean on the numeric counter alone as the position
      indicator; arrows + counter comfortably fit any phone width. */
   .home-carousel__scrubber {

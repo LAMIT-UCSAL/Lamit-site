@@ -6,7 +6,8 @@ const SWIPE_THRESHOLD = 40
 const WHEEL_THRESHOLD = 30
 const WHEEL_COOLDOWN_MS = 400
 
-const CLONE_COUNT = 5
+// Cópias em cada ponta, o bastante para preencher telas largas na volta do fim para o começo
+const CLONE_COUNT = 7
 
 function HackathonCarousel() {
   const length = hackathonPhotos.length
@@ -27,13 +28,18 @@ function HackathonCarousel() {
   }, [])
 
   const activeStripIndex = CLONE_COUNT + step
+  // As fotos têm larguras diferentes: a posição é a soma das proporções das que vêm antes
+  // (× altura da foto no CSS) mais uma moldura e um espaço para cada uma
+  const ratioBefore = strip.slice(0, activeStripIndex).reduce((sum, p) => sum + p.width / p.height, 0)
 
   const goTo = (nextStep) => {
     setInstant(false)
     setStep(nextStep)
   }
 
-  const handleTransitionEnd = () => {
+  const handleTransitionEnd = (e) => {
+    // Ignora as transições das fotos (escala), que borbulham até aqui
+    if (e.target !== trackRef.current) return
     if (step < 0 || step >= length) {
       setInstant(true)
       setStep(realIndex)
@@ -100,6 +106,7 @@ function HackathonCarousel() {
           className="home-carousel__track"
           style={{
             '--active-index': activeStripIndex,
+            '--ratio-before': ratioBefore,
             transitionDuration: instant || prefersReducedMotion ? '0s' : undefined,
           }}
           ref={trackRef}
@@ -116,8 +123,9 @@ function HackathonCarousel() {
               key={photo.key}
               aria-hidden={photo.clone || undefined}
               className={`home-carousel__slide${index === activeStripIndex ? ' is-active' : ''}`}
+              style={{ '--ratio': photo.width / photo.height }}
             >
-              <picture>
+              <picture className="home-carousel__frame">
                 <source srcSet={`${photo.base}.webp`} type="image/webp" />
                 <img
                   src={`${photo.base}.jpg`}
