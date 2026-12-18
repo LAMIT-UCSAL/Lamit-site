@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ThemeToggle from './ThemeToggle'
 
-// Por enquanto a aba SHOP leva à Lamit Store publicada no Netlify (trocar quando houver domínio próprio)
-const STORE_URL = 'https://lamitstore.netlify.app/'
+// SHOP fica na página "Coming Soon" (/shop) por enquanto. Para abrir a loja em nova aba, troque o item do menu por
+// { href: 'https://lamitstore.netlify.app/', label: 'SHOP' }
 
 function Navbar({ currentPage }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -14,7 +14,7 @@ function Navbar({ currentPage }) {
     { to: '/', label: 'HOME' },
     { to: '/diretoria', label: 'DIRETORIA' },
     { to: '/projetos', label: 'PROJETOS' },
-    { href: STORE_URL, label: 'SHOP' },
+    { to: '/shop', label: 'SHOP' },
     { to: '/lamitrack', label: 'LAMITRACK' },
     { to: '/contato', label: 'CONTATO' },
   ]
