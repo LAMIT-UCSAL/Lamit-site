@@ -1,13 +1,23 @@
-export const hackathonPhotos = Array.from({ length: 11 }, (_, i) => {
-  const n = i + 1
-  return {
-    id: `foto${n}`,
-    base: `/media/gallery/hackathons/foto${n}`,
-    width: 1080,
-    height: 1080,
-    alt: `Equipe da LAMIT em um hackathon (foto ${n} de 11)`,
-  }
-})
+// Fotos do carrossel, em public/media/gallery/hackathons/ (<id>.webp e <id>.jpg).
+// São as fotos originais, sem moldura: a moldura é feita em CSS (.home-carousel__frame) e muda com o tema.
+// Podem ter qualquer proporção: a altura é a mesma para todas e a largura acompanha a foto.
+export const hackathonPhotos = [
+  { id: 'sesi-saude-equipe', width: 1080, height: 1080, alt: 'Equipe comemora o 2º lugar no Hackathon SESI Saúde com o cheque de R$ 4.000' },
+  { id: 'ocean-equipe-1', width: 1620, height: 1080, alt: 'Equipe abraçada no Ocean Hackathon, em Salvador' },
+  { id: 'nasa-space-apps', width: 1080, height: 1080, alt: 'Equipe da LAMIT no NASA Space Apps Challenge Salvador' },
+  { id: 'oceanhub-premiacao', width: 1620, height: 1080, alt: 'Equipe com os prêmios recebidos em um hackathon do OceanHub' },
+  { id: 'tjba-equipe', width: 1080, height: 1080, alt: 'Equipe reunida no Hackathon do Tribunal de Justiça da Bahia' },
+  { id: 'ocean-equipe-2', width: 1620, height: 1080, alt: 'Equipe sorrindo no Ocean Hackathon, em Salvador' },
+  { id: 'tjba-premiacao', width: 933, height: 933, alt: 'Equipe comemora o 2º lugar no Hackathon do Tribunal de Justiça da Bahia' },
+  { id: 'sesi-saude-palco', width: 1000, height: 603, alt: 'Equipe no palco com o cheque do 2º lugar do Hackathon SESI Saúde' },
+  { id: 'equipe-prototipo', width: 1080, height: 1080, alt: 'Três integrantes mostram o protótipo no notebook' },
+  { id: 'ocean-equipe-3', width: 1620, height: 1080, alt: 'Equipe reunida no Ocean Hackathon, em Salvador' },
+  { id: 'oceanhub-equipe', width: 1072, height: 1072, alt: 'Equipe em frente ao painel do OceanHub' },
+  { id: 'ocean-equipe-4', width: 1620, height: 1080, alt: 'Equipe posando no Ocean Hackathon, em Salvador' },
+  { id: 'sesi-saude-cheque', width: 1080, height: 1080, alt: 'Equipe com o cheque de R$ 4.000 do Hackathon SESI Saúde' },
+  { id: 'tjba-palco', width: 748, height: 748, alt: 'Equipe no palco do Hackathon do Tribunal de Justiça da Bahia' },
+  { id: 'ocean-equipe-5', width: 1620, height: 1080, alt: 'Equipe em duas fileiras no Ocean Hackathon, em Salvador' },
+].map((photo) => ({ ...photo, base: `/media/gallery/hackathons/${photo.id}` }))
 
 export const events = [
   {
