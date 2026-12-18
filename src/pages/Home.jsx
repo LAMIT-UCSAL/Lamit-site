@@ -26,7 +26,7 @@ function Home() {
 
       </div>
 
-      <a href="https://linktr.ee/lamit.ucsal" target="_blank" rel="noopener noreferrer" className="btn-primary footer-dark-zone">
+      <a href="https://linktr.ee/lamit.ucsal" target="_blank" rel="noopener noreferrer" className="btn-primary">
         Acesse Nossos Links
       </a>
 
@@ -42,7 +42,7 @@ function Home() {
         <CommunityCTA />
       </div>
 
-      <Footer />
+      <Footer onDark />
     </>
   )
 }
