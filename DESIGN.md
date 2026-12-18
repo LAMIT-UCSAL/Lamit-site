@@ -163,7 +163,7 @@ Só nos elementos de sinalização: menu, kickers, rótulos, datas e índices. T
 
 - O conteúdo das páginas internas fica em colunas centralizadas: cabeçalho com até 760px (960px no tema claro, por causa do painel), conteúdo com 960px (página do projeto) a 1120px (grade de projetos). A Home e a Diretoria usam faixas de largura total.
 - O texto é centralizado por padrão (`body { text-align: center }`). Texto corrido longo, como painéis de Problema e Solução ou listas, deve ser alinhado à esquerda na própria classe.
-- O menu é fixo no topo (`--header-h: 76px`). O rodapé (créditos, copyright, redes) é fixo embaixo e só aparece depois de rolar 120px, para não cobrir o CTA da Home.
+- O menu é fixo no topo (`--header-h: 76px`). O rodapé (créditos, copyright, redes) fica no fim da página, sem acompanhar a rolagem. Toda página deve deixar pelo menos 60px livres embaixo do conteúdo para ele.
 - **Breakpoints:** 920px (menu vira gaveta, grades de 3 colunas viram 2), 760px (tudo em uma coluna, paddings menores), 480px e 560px para ajustes finos da Home.
 - **Grade da vitrine:** 3 colunas no computador, 2 até 920px, 1 até 760px.
 
