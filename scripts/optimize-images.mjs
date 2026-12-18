@@ -8,7 +8,7 @@ const ARCHIVE_DIR = path.join(ROOT, 'assets-src', 'gallery-originals')
 
 const TARGETS = [
   {
-    dir: path.join(ROOT, 'public/media/gallery/hackathons'),
+    dir: path.join(ROOT, 'public/media/gallery/carrossel'),
     maxWidth: 1620,
   },
   {

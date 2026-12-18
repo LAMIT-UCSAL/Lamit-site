@@ -1045,8 +1045,8 @@ h3.home-partners__cta-title {
   }
 }
 
-@media (max-width: 600px) {
-  /* 15 ticks + 2 arrows + counter add up to ~520px — wider than most phones.
+@media (max-width: 720px) {
+  /* 22 ticks + 2 arrows + counter add up to ~660px — wider than most phones.
      Drop the scrubber and lean on the numeric counter alone as the position
      indicator; arrows + counter comfortably fit any phone width. */
   .home-carousel__scrubber {
